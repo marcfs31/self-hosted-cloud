@@ -2,7 +2,7 @@
 # Build from the repo root:  docker buildx build -f apps/web/Dockerfile -t cloud-web .
 
 # ---- fetch: lockfile-only layer, cached until pnpm-lock.yaml (or the pinned pnpm) changes
-FROM node:24-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS fetch
+FROM node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS fetch
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     CI=true \
     NEXT_TELEMETRY_DISABLED=1
@@ -36,7 +36,7 @@ RUN mkdir -p apps/web/public
 
 # ---- runtime: Next standalone output (outputFileTracingRoot is the repo root, so the
 # server lives at apps/web/server.js inside the standalone folder)
-FROM node:24-slim@sha256:d6aa754f16b3197301076f047b5def2f02ea1dbbc2ca920407d46d7ec7f87b20 AS runtime
+FROM node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS runtime
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
